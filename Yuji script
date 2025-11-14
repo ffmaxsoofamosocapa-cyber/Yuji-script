@@ -1,0 +1,636 @@
+  local DeleteAllAccessories = "No" -- Yes or No
+
+-- keep it 0 if you don't want it
+local face = 0
+local hair = 0
+local AnyAccessory1 = 91025277602024
+local AnyAccessory2 = 104584635755300
+local AnyAccessory3 = 0
+local AnyAccessory4 = 0
+local AnyAccessory5 = 0
+local AnyAccessory6 = 0
+local AnyAccessory7 = 0
+local AnyAccessory8 = 0
+local AnyAccessory9 = 0
+local AnyAccessory10 = 0
+
+-- For R6 Only 
+local Head = 0
+local RightArm = 0 
+local LeftArm = 0
+local Torso = 0
+local RightLeg = 0
+local LeftLeg = 0
+
+-- don't change anything here unless you know
+local function str(e)
+if e == 0 then return end
+local m = game:GetObjects("rbxassetid://" .. e)[1]
+if not m or not m:IsA("Accessory") then return end
+if not m:FindFirstChild("Handle") then return end
+m.Parent  = game.Players.LocalPlayer.Character
+if m:FindFirstChild("ThumbnailConfiguration") then m:FindFirstChild("ThumbnailConfiguration"):Destroy() end
+for _, c in ipairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+for _, f in ipairs(m:WaitForChild("Handle"):GetChildren()) do
+if f:IsA("Attachment") then
+if c:FindFirstChild(f.Name) and c:FindFirstChild(f.Name):IsA("Attachment") then
+local w = Instance.new("Weld", m.Handle)
+w.Name = "AccessoryWeld"
+w.Part0 = m:FindFirstChild("Handle")
+w.Part1 = c
+w.C0 = f.CFrame
+w.C1 = c:FindFirstChild(f.Name).CFrame
+return
+end
+end
+end
+end
+end
+local function stm(e)
+if e == 0 then return end
+local m = game:GetObjects("rbxassetid://" .. e)[1]
+if not m or not m:IsA("Accessory") then return end
+if not m:FindFirstChild("Handle") then return end
+game.Players.LocalPlayer.Character.Head.Transparency = 1
+game.Players.LocalPlayer.Character.Head:FindFirstChild("face").Transparency = 1
+m.Parent  = game.Players.LocalPlayer.Character
+if m:FindFirstChild("ThumbnailConfiguration") then m:FindFirstChild("ThumbnailConfiguration"):Destroy() end
+for _, c in ipairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+for _, f in ipairs(m:WaitForChild("Handle"):GetChildren()) do
+if f:IsA("Attachment") then
+if c:FindFirstChild(f.Name) and c:FindFirstChild(f.Name):IsA("Attachment") then
+local w = Instance.new("Weld", m.Handle)
+w.Name = "AccessoryWeld"
+w.Part0 = m:FindFirstChild("Handle")
+w.Part1 = c
+w.C0 = f.CFrame
+w.C1 = c:FindFirstChild(f.Name).CFrame
+return
+end
+end
+end
+end
+end
+local function rm(r, d)
+if r == 0 then return end
+local m = game:GetObjects("rbxassetid://" .. r)[1]
+if not m or not m:IsA("Accessory") then return end
+if not m:FindFirstChild("Handle") then return end
+local mesh = m.Handle.SpecialMesh.MeshId
+local texture = m.Handle.SpecialMesh.TextureId
+if game.Players.LocalPlayer.Character[d]:FindFirstChildOfClass("SpecialMesh") then game.Players.LocalPlayer.Character[d]:FindFirstChildOfClass("SpecialMesh"):Destroy() end
+local me = Instance.new("SpecialMesh", game.Players.LocalPlayer.Character[d])
+me.MeshId = mesh
+me.TextureId = texture
+end
+if face ~= 0 then
+local er = game:GetObjects("rbxassetid://" .. face)[1]
+if not er:FindFirstChild("face") then return end
+game.Players.LocalPlayer.Character.Head.face.Texture = er.face.Texture
+er:Destroy()
+end
+if DeleteAllAccessories == "Yes" then
+for _, d in ipairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+if d:IsA("Accessory") and d:FindFirstChild("Handle") then
+d:Destroy()
+end
+end
+end
+str(hair)
+str(AnyAccessory1)
+str(AnyAccessory2)
+str(AnyAccessory3)
+str(AnyAccessory4)
+str(AnyAccessory5)
+str(AnyAccessory6)
+str(AnyAccessory7)
+str(AnyAccessory8)
+str(AnyAccessory9)
+str(AnyAccessory10)
+stm(Head)
+rm(RightArm, "Right Arm")
+rm(LeftArm, "Left Arm")
+rm(Torso, "Torso")
+rm(RightLeg, "Right Leg")
+rm(LeftLeg, "Left Leg")
+
+-- Roblox Fog Script using getgenv()
+
+-- Configuration
+getgenv().FogSettings = {
+    Enabled = true,
+    FogColor = Color3.fromRGB(128, 128, 255),
+    FogStart = 0,
+    FogEnd = 300,
+    Atmosphere = true, -- Adds extra atmospheric effect if enabled
+}
+
+-- Function to apply fog
+local function applyFog()
+    local Lighting = game:GetService("Lighting")
+
+    if getgenv().FogSettings.Enabled then
+        Lighting.FogColor = getgenv().FogSettings.FogColor
+        Lighting.FogStart = getgenv().FogSettings.FogStart
+        Lighting.FogEnd = getgenv().FogSettings.FogEnd
+    else
+        Lighting.FogEnd = 1e6 -- effectively disables fog
+    end
+
+    if getgenv().FogSettings.Atmosphere then
+        local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere")
+        if not atmosphere then
+            atmosphere = Instance.new("Atmosphere", Lighting)
+        end
+        atmosphere.Density = 0.35
+        atmosphere.Offset = 0.25
+        atmosphere.Color = getgenv().FogSettings.FogColor
+        atmosphere.Decay = Color3.new(0.5, 0.5, 0.5)
+    end
+end
+
+-- Run the function
+applyFog()
+
+-- Template
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Create GUI
+local creditsGui = Instance.new("ScreenGui")
+creditsGui.Name = "CreditsGui"
+creditsGui.ResetOnSpawn = false
+creditsGui.Parent = playerGui
+
+-- Create Label
+local creditsLabel = Instance.new("TextLabel")
+creditsLabel.Name = "Watermark"
+creditsLabel.Parent = creditsGui
+creditsLabel.Text = "Made By Aura mais Ego"
+creditsLabel.Size = UDim2.new(1, 0, 0.08, 0)
+creditsLabel.Position = UDim2.new(0, 0, 0.005, 0)
+creditsLabel.BackgroundTransparency = 1
+creditsLabel.TextTransparency = 0.45
+creditsLabel.TextSize = 36
+creditsLabel.Font = Enum.Font.Sarpanch
+creditsLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+creditsLabel.TextStrokeColor3 = Color3.fromRGB(255, 255, 255)
+creditsLabel.TextStrokeTransparency = 0.90
+creditsLabel.TextScaled = true
+
+-- Auto-remove on reset/death
+player.CharacterAdded:Connect(function()
+    local gui = playerGui:FindFirstChild("CreditsGui")
+    if gui then
+        gui:Destroy()
+    end
+end)
+
+game.StarterGui:SetCore("SendNotification", {
+        Title = "Itadori yuji Aura";
+        Text = "Made By Aura mais ego";
+        Icon = "rbxassetid://5967562702";
+        Duration = 5;
+    })
+local function GetGitSound(GithubSnd,SoundName)
+    local url = GithubSnd
+    if not isfile(SoundName..".mp3") then
+        writefile(SoundName..".mp3", game:HttpGet(url))
+    end
+    local sound=Instance.new("Sound")
+    sound.SoundId = (getcustomasset or getsynasset)(SoundName..".mp3")
+    return sound
+end
+local brrgsfx = GetGitSound("https://github.com/TojiButSans/Sounds/blob/main/copy_C0E3CA0D-F84C-4812-B4FA-3430AAA5825F.mp3?raw=true","BarrageSFX")
+
+-- Made by DreamingExploiter on Discord
+
+-- 1. Define original and new move names (normal and ult)
+local og1 = "Normal Punch"
+local og2 = "Consecutive Punches"
+local og3 = "Shove"
+local og4 = "Uppercut"
+
+local mn1 = "Blackflash"
+local mn2 = "Cursed Strikes"
+local mn3 = "Divergent Fist"
+local mn4 = "Manji kick"
+
+local ultOG1 = "Death Counter"
+local ultOG2 = "Table Flip"
+local ultOG3 = "Serious Punch"
+local ultOG4 = "Omni Directional Punch"
+
+local ult1 = "120 % BLACKFLASH !"
+local ult2 = "?"                -- add fire effect in ult
+local ult3 = "?"
+local ult4 = "?"
+
+-- 2. Font config
+local fontConfig = {
+    Enabled = true,
+    Font = Enum.Font.Sarpanch,
+    Weight = Enum.FontWeight.Thin,
+    Style = Enum.FontStyle.Normal
+}
+
+-- 3. Player references
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+local character = player.Character or player.CharacterAdded:Wait()
+
+-- 4. Tables for moves
+local t1 = {
+    ["1"] = {original = og1, new = mn1},
+    ["2"] = {original = og2, new = mn2},
+    ["3"] = {original = og3, new = mn3},
+    ["4"] = {original = og4, new = mn4}
+}
+
+local t2 = {
+    ["1"] = {original = ultOG1, new = ult1},
+    ["2"] = {original = ultOG2, new = ult2},
+    ["3"] = {original = ultOG3, new = ult3},
+    ["4"] = {original = ultOG4, new = ult4}
+}
+
+-- 5. Helper: apply font to TextLabel
+local function applyFont(label)
+    if fontConfig.Enabled and label:IsA("TextLabel") then
+        label.FontFace = Font.new(label.FontFace.Family, fontConfig.Weight, fontConfig.Style)
+        label.Font = fontConfig.Font
+    end
+end
+
+-- 6. Fire effect management
+
+-- Remove fire effect group from button base
+local function removeCursedFireFrom(buttonBase)
+    local group = buttonBase:FindFirstChild("CursedFireEffectGroup")
+    if group then
+        group:Destroy()
+    end
+end
+
+-- Add fire effect grouped in folder to button base
+local function addCursedFireTo(buttonBase)
+    removeCursedFireFrom(buttonBase)
+
+    local kj = playerGui.Hotbar.Backpack.LocalScript:FindFirstChild("Flipbook")
+    if kj then
+        local clone = kj:Clone()
+
+        local group = Instance.new("Folder")
+        group.Name = "CursedFireEffectGroup"
+        group.Parent = buttonBase
+
+        clone.Parent = group
+        clone.LocalScript.Enabled = true
+
+        for _, desc in pairs(clone:GetDescendants()) do
+            if desc:IsA("ParticleEmitter") then
+                desc.Color = ColorSequence.new({
+                    ColorSequenceKeypoint.new(0, Color3.fromRGB(80, 0, 0)),
+                    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(140, 0, 0)),
+                    ColorSequenceKeypoint.new(1, Color3.fromRGB(30, 0, 0))
+                })
+            end
+        end
+    end
+end
+
+-- Remove fire effect from all ult buttons
+local function removeAllCursedFire()
+    local hotbar = playerGui:FindFirstChild("Hotbar")
+    if hotbar then
+        local backpack = hotbar:FindFirstChild("Backpack")
+        if backpack then
+            local hotbarFrame = backpack:FindFirstChild("Hotbar")
+            if hotbarFrame then
+                for i = 1, 4 do
+                    local baseButton = hotbarFrame:FindFirstChild(tostring(i))
+                    baseButton = baseButton and baseButton:FindFirstChild("Base")
+                    if baseButton then
+                        removeCursedFireFrom(baseButton)
+                    end
+                end
+            end
+        end
+    end
+end
+
+-- 7. Setup click handlers to remove fire when clicking ult buttons
+local function setupClickHandlers()
+    local hotbar = playerGui:FindFirstChild("Hotbar")
+    if not hotbar then return end
+    local backpack = hotbar:FindFirstChild("Backpack")
+    if not backpack then return end
+    local hotbarFrame = backpack:FindFirstChild("Hotbar")
+    if not hotbarFrame then return end
+
+    for i = 1, 4 do
+        local button = hotbarFrame:FindFirstChild(tostring(i))
+        local baseButton = button and button:FindFirstChild("Base")
+        if baseButton then
+            local buttonGui = baseButton:FindFirstChild("Button") or baseButton:FindFirstChildOfClass("GuiButton")
+            if buttonGui then
+                buttonGui.MouseButton1Click:Connect(function()
+                    removeAllCursedFire()
+                end)
+            end
+        end
+    end
+end
+
+-- 8. Main loop: update move names and manage fire effect on ult buttons
+local function N1()
+    while character.Humanoid.Health > 0 do
+        local hotbar = playerGui:FindFirstChild("Hotbar")
+        if hotbar then
+            local backpack = hotbar:FindFirstChild("Backpack")
+            if backpack then
+                local hotbarFrame = backpack:FindFirstChild("Hotbar")
+                if hotbarFrame then
+                    for buttonName, toolData in pairs(t1) do
+                        local baseButton = hotbarFrame:FindFirstChild(buttonName)
+                        baseButton = baseButton and baseButton:FindFirstChild("Base")
+                        if baseButton then
+                            local toolName = baseButton:FindFirstChild("ToolName")
+                            if toolName and toolName.Text == toolData.original then
+                                toolName.Text = toolData.new
+                                applyFont(toolName)
+                            end
+                        end
+                    end
+                end
+            end
+        end
+        wait(0.1)
+    end
+end
+
+local function N2()
+    while character.Humanoid.Health > 0 do
+        local hotbar = playerGui:FindFirstChild("Hotbar")
+        if hotbar then
+            local backpack = hotbar:FindFirstChild("Backpack")
+            if backpack then
+                local hotbarFrame = backpack:FindFirstChild("Hotbar")
+                if hotbarFrame then
+                    for buttonName, toolData in pairs(t2) do
+                        local baseButton = hotbarFrame:FindFirstChild(buttonName)
+                        baseButton = baseButton and baseButton:FindFirstChild("Base")
+                        if baseButton then
+                            local toolName = baseButton:FindFirstChild("ToolName")
+                            if toolName then
+                                if toolName.Text == toolData.original then
+                                    toolName.Text = toolData.new
+                                    applyFont(toolName)
+                                end
+
+                                -- Add fire effect ONLY if new text is "Fuga"
+                                if toolName.Text == "Your fire effect name" then
+                                    addCursedFireTo(baseButton)
+                                else
+                                    removeCursedFireFrom(baseButton)
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+        wait(0.1)
+    end
+end
+
+-- 9. Run everything
+setupClickHandlers()
+coroutine.wrap(N1)()
+coroutine.wrap(N2)()
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local newUltText = "I AM EGO"
+
+-- Image assets and color
+local barImage = "rbxassetid://17136251960"
+local glowImage = "rbxassetid://17136251821"
+local barColor = Color3.fromRGB(139,0,0)
+
+-- Function to update the ult text
+local function updateUltText()
+    for _, obj in ipairs(playerGui:GetDescendants()) do
+        if obj:IsA("TextLabel") and obj.Text and obj.Text:lower():find("serious mode") then
+            obj.Text = newUltText
+            print(" Changed ult text to:", newUltText)
+            break
+        end
+    end
+end
+
+-- Function to update the ult bar appearance
+local function styleUltBar()
+    for _, obj in ipairs(playerGui:GetDescendants()) do
+        if obj:IsA("ImageLabel") then
+            if obj.Name:lower() == "bar" and obj.Parent and obj.Parent.Name:lower() == "bar" then
+                obj.Image = barImage
+                obj.ImageColor3 = barColor
+                print("Set Bar Image")
+            elseif obj.Name:lower() == "glow" then
+                obj.Image = glowImage
+                print("Set Glow Image")
+            end
+        end
+    end
+end
+
+-- Run both functions after GUI loads
+task.wait(2)
+updateUltText()
+styleUltBar()
+
+local AnimationIdToDetect = "rbxassetid://12983333733"
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer  
+
+local function onAnimationPlayed(humanoid, animationTrack)
+    if animationTrack.Animation.AnimationId == AnimationIdToDetect then
+        print("lol")
+
+        
+        if humanoid.Parent == player.Character then
+            
+            workspace.CurrentCamera:Destroy()
+            
+            
+            repeat wait() until player.Character ~= nil
+            
+            
+            workspace.CurrentCamera.CameraSubject = player.Character:FindFirstChildWhichIsA('Humanoid')
+            workspace.CurrentCamera.CameraType = Enum.CameraType.Custom
+            player.CameraMinZoomDistance = 0.5
+            player.CameraMaxZoomDistance = 400
+            player.CameraMode = Enum.CameraMode.Classic
+            player.Character.Head.Anchored = false
+            
+            print("kewl")
+        end
+    end
+end
+
+
+local function monitorAnimations(character)
+    if character == player.Character then
+        local humanoid = character:FindFirstChildOfClass("Humanoid")
+        if humanoid then
+            humanoid.AnimationPlayed:Connect(function(animationTrack)
+                onAnimationPlayed(humanoid, animationTrack)
+            end)
+        end
+    end
+end
+
+
+if player.Character then
+    monitorAnimations(player.Character)
+end
+
+player.CharacterAdded:Connect(monitorAnimations)
+
+--[[Move 1]]
+
+local animationId = 10468665991
+
+
+local player = game.Players.LocalPlayer
+
+local character = player.Character or player.CharacterAdded:Wait()
+
+local humanoid = character:WaitForChild("Humanoid")
+
+
+local function onAnimationPlayed(animationTrack)
+
+    if animationTrack.Animation.AnimationId == "rbxassetid://" .. animationId then
+
+
+local p = game.Players.LocalPlayer
+
+local Humanoid = p.Character:WaitForChild("Humanoid")
+
+
+for _, animTrack in pairs(Humanoid:GetPlayingAnimationTracks()) do
+
+    animTrack:Stop()
+
+end
+
+
+local AnimAnim = Instance.new("Animation")
+
+AnimAnim.AnimationId = "rbxassetid://18896127525"
+
+local Anim = Humanoid:LoadAnimation(AnimAnim)
+
+
+local startTime = 0
+
+
+Anim:Play()
+
+Anim:AdjustSpeed(0.1)
+
+Anim.TimePosition = 0
+
+Anim:AdjustSpeed(1.8)
+
+local s1 = Instance.new("Sound", game.Players.LocalPlayer.Character.HumanoidRootPart)
+s1.SoundId = "rbxassetid://116435798578500"
+s1.Volume = 5
+s1.PlaybackSpeed = 1
+s1.TimePosition = 0
+s1:Play()
+
+task.wait(0.8)
+local final1 = game.ReplicatedStorage.Resources.KJEffects["KJWallCombo"].FinalImpact.Attachment:Clone()
+final1.Parent = game.Players.LocalPlayer.Character["Right Arm"]
+for _, child in ipairs(final1:GetChildren()) do
+    if child:IsA("ParticleEmitter") then -- Check if the child is a ParticleEmitter
+        child:Emit(1) -- Emit 20 particles
+    end
+end
+local final2 = game.ReplicatedStorage.Resources.KJEffects["KJWallCombo"].FinalImpact.Origin:Clone()
+final2.Parent = game.Players.LocalPlayer.Character["Right Arm"]
+    for _, child in ipairs(final2:GetChildren()) do
+        if child:IsA("ParticleEmitter") then -- Check if the child is a ParticleEmitter
+            child:Emit(1) -- Emit 20 particles
+        end
+    end
+local final3 = game.ReplicatedStorage.Resources.KJEffects["KJWallCombo"].FinalImpact.Attachment:Clone()
+final3.Parent = game.Players.LocalPlayer.Character["Right Arm"]
+    for _, child in ipairs(final3:GetChildren()) do
+        if child:IsA("ParticleEmitter") then -- Check if the child is a ParticleEmitter
+            child:Emit(1) -- Emit 20 particles
+        end
+    end
+local final4 = game.ReplicatedStorage.Resources.KJEffects["KJWallCombo"].FinalImpact.Attachment:Clone()
+final4.Parent = game.Players.LocalPlayer.Character["Torso"]
+    for _, child in ipairs(final4:GetChildren()) do
+        if child:IsA("ParticleEmitter") then -- Check if the child is a ParticleEmitter
+            child:Emit(1) -- Emit 20 particles
+        end
+    end
+local final5 = game.ReplicatedStorage.Resources.KJEffects["KJWallCombo"].FinalImpact.Attachment:Clone()
+final5.Parent = game.Players.LocalPlayer.Character["Torso"]
+    for _, child in ipairs(final5:GetChildren()) do
+        if child:IsA("ParticleEmitter") then -- Check if the child is a ParticleEmitter
+            child:Emit(1) -- Emit 20 particles
+        end
+    end
+local final6 = game.ReplicatedStorage.Resources.KJEffects["KJWallCombo"].FinalImpact.Attachment:Clone()
+final6.Parent = game.Players.LocalPlayer.Character["Torso"]
+    for _, child in ipairs(final6:GetChildren()) do
+        if child:IsA("ParticleEmitter") then -- Check if the child is a ParticleEmitter
+            child:Emit(1) -- Emit 20 particles
+    end
+   
+end
+
+    end
+
+end
+
+--[[END OF MOVE 1 ANIM]]
+
+-- move 2
+humanoid.AnimationPlayed:Connect(onAnimationPlayed)
+
+
+local animationId = 10466974800 -- the move that it will track
+
+
+local player = game.Players.LocalPlayer
+
+local character = player.Character or player.CharacterAdded:Wait()
+
+local humanoid = character:WaitForChild("Humanoid")
+
+
+local function onAnimationPlayed(animationTrack)
+
+    if animationTrack.Animation.AnimationId == "rbxassetid://" .. animationId then
+
+
+local p = game.Players.LocalPlayer
+
+local Humanoid = p.Character:WaitForChild("Humanoid")
+
+
+fo
